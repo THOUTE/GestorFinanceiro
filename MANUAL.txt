@@ -9,14 +9,14 @@
 
 ---
 *2. PRIMEIRO ACESSO*  
-* Clique em *"Registrar-se"*  
+* Clique em *"Criar conta"*  
 * Crie um *nome de usuário e senha* (anote para não esquecer!)  
 * Faça login normalmente
 
 ---
 *3. PRIMEIROS PASSOS*  
 Vamos cadastrar seus *ganhos e gastos fixos*:  
-* Vá em *"Gerenciar Ocorrências"*  
+* Clique em *"Recorrências"* no menu lateral e em *"Nova recorrência"*  
 * Adicione itens mensais como:  
   • Conta de luz 💡  
   • Água 🚿  
@@ -26,7 +26,7 @@ Vamos cadastrar seus *ganhos e gastos fixos*:
 ---
 *4. LANÇAR CARTÕES 💳*  
 * Cadastre o nome de cada cartão como *gasto fixo*, com valor *R$ 1,00*  
-* Na tela principal, clique com o *botão direito* no cartão do mês de sua escolha
+* Na tela de lançamentos, clique com o *botão direito* no cartão do mês de sua escolha (ou dê um duplo clique)
   • Selecione *Editar* e insira o valor real do mês  
 *Obs: cartão varia todo mês, por isso o ajuste é manual!*
 
@@ -36,8 +36,8 @@ Vamos cadastrar seus *ganhos e gastos fixos*:
   • *Editar 📝*  
   • *Duplicar 👥*  
   • *Excluir ❌*  
-* Para lançamentos únicos (ex: uma compra isolada), adicione direto na *tela principal*
-* - Para marcar como *pago/recebido*, clique na caixinha na coluna "Pago"
+* Para lançamentos únicos (ex: uma compra isolada), clique em *"Nova transação"* (ou tecle *N*)
+* Para marcar como *pago/recebido*, clique no círculo da coluna "Pago"
 
 ---
 *6. AJUSTANDO O SALDO*  
@@ -50,8 +50,9 @@ Pronto, Saldo corrigido!
 ---
 *7. FILTROS E ORGANIZAÇÃO*  
 * *Clique com botão esquerdo* no título das colunas para ordenar (A-Z ou Z-A)  
-* *Clique com botão direito* para *filtrar* (marcar/desmarcar itens)  
-*Funciona também em "Gerenciar Ocorrências"*
+* *Clique com botão direito* (ou no ícone de funil) para *filtrar* (marcar/desmarcar itens)  
+*Funciona também em "Recorrências"*
+* Em *"Aparência"* (menu lateral) você escolhe tema claro/escuro e a cor de destaque
 
 ---
 *ℹ️ DÚVIDAS FREQUENTES*  

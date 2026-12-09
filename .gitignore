@@ -1,0 +1,6 @@
+__pycache__/
+build/
+dist/
+*.spec
+financeiro.db
+settings.json

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-accent="iris">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor Financeiro</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <main id="auth-view" class="auth" hidden>
+    <div class="auth-glow" aria-hidden="true"></div>
+    <section class="auth-card">
+      <div class="brand brand--lg">
+        <span class="brand-mark" data-icon="logo"></span>
+      </div>
+      <h1 class="auth-title" id="auth-title">Bem-vindo de volta</h1>
+      <p class="auth-sub" id="auth-sub">Entre para acompanhar suas finanças.</p>
+
+      <form id="auth-form" class="form" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field-label">Usuário</span>
+          <input class="input" id="auth-user" name="user" type="text" placeholder="seu.nome" autofocus>
+        </label>
+        <label class="field">
+          <span class="field-label">Senha</span>
+          <input class="input" id="auth-pass" name="pass" type="password" placeholder="••••••••">
+        </label>
+        <label class="field" id="auth-confirm-wrap" hidden>
+          <span class="field-label">Confirmar senha</span>
+          <input class="input" id="auth-confirm" name="confirm" type="password" placeholder="••••••••">
+        </label>
+        <p class="form-error" id="auth-error" role="alert"></p>
+        <button class="btn btn--primary btn--block btn--lg" id="auth-submit" type="submit">Entrar</button>
+      </form>
+
+      <p class="auth-switch">
+        <span id="auth-switch-text">Ainda não tem conta?</span>
+        <button class="link" id="auth-switch" type="button">Criar conta</button>
+      </p>
+    </section>
+    <p class="auth-foot">Seus dados ficam salvos apenas neste computador.</p>
+  </main>
+
+  <!-- ============ APP ============ -->
+  <div id="app-view" class="shell" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" data-icon="logo"></span>
+        <span class="brand-name">Gestor<span class="brand-dim">Financeiro</span></span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item is-active" data-view="tx"><span data-icon="transfer"></span>Lançamentos</button>
+        <button class="nav-item" data-view="rec"><span data-icon="repeat"></span>Recorrências</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="nav-item" id="btn-settings"><span data-icon="sliders"></span>Aparência</button>
+        <div class="user">
+          <span class="avatar" id="user-avatar">?</span>
+          <span class="user-name" id="user-name"></span>
+          <button class="icon-btn" id="btn-logout" title="Sair"><span data-icon="logout"></span></button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- ---------- Lançamentos ---------- -->
+      <section id="view-tx" class="view">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Lançamentos</p>
+            <h1 class="page-title" id="period-title">—</h1>
+          </div>
+          <div class="page-actions">
+            <div class="year-picker">
+              <button class="icon-btn" id="year-prev" title="Ano anterior"><span data-icon="chevronLeft"></span></button>
+              <select id="year-select" class="year-select" aria-label="Ano"></select>
+              <button class="icon-btn" id="year-next" title="Próximo ano"><span data-icon="chevronRight"></span></button>
+            </div>
+            <button class="btn btn--primary" id="btn-new-tx"><span data-icon="plus"></span>Nova transação<kbd>N</kbd></button>
+          </div>
+        </header>
+
+        <div class="months" id="months" role="tablist"></div>
+
+        <div class="kpis" id="kpis"></div>
+
+        <section class="card table-card">
+          <div class="toolbar">
+            <label class="search">
+              <span data-icon="search"></span>
+              <input id="search" type="search" placeholder="Buscar descrição…">
+              <kbd>/</kbd>
+            </label>
+            <div class="segmented" id="tipo-filter">
+              <button class="is-active" data-value="Todos">Todos</button>
+              <button data-value="Receita">Receitas</button>
+              <button data-value="Despesa">Despesas</button>
+            </div>
+            <div class="select-wrap">
+              <select id="cat-filter" class="select"></select>
+              <span data-icon="chevronDown"></span>
+            </div>
+            <div class="chips" id="active-chips"></div>
+            <button class="btn btn--ghost btn--sm" id="btn-clear" hidden><span data-icon="x"></span>Limpar filtros</button>
+          </div>
+          <div class="table-wrap" id="tx-table"></div>
+        </section>
+      </section>
+
+      <!-- ---------- Recorrências ---------- -->
+      <section id="view-rec" class="view" hidden>
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Automático</p>
+            <h1 class="page-title">Recorrências</h1>
+            <p class="page-sub">Contas fixas, salários e parcelamentos lançados todo mês.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn--primary" id="btn-new-rec"><span data-icon="plus"></span>Nova recorrência</button>
+          </div>
+        </header>
+
+        <div class="kpis kpis--3" id="rec-kpis"></div>
+
+        <section class="card table-card">
+          <div class="toolbar">
+            <label class="search">
+              <span data-icon="search"></span>
+              <input id="rec-search" type="search" placeholder="Buscar recorrência…">
+            </label>
+            <div class="chips" id="rec-chips"></div>
+            <button class="btn btn--ghost btn--sm" id="rec-clear" hidden><span data-icon="x"></span>Limpar filtros</button>
+          </div>
+          <div class="table-wrap" id="rec-table"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Camadas flutuantes -->
+  <div id="modal-root"></div>
+  <div id="menu-root"></div>
+  <div id="toast-root" class="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
