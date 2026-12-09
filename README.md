@@ -7,6 +7,7 @@
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-2.0.0-5B5BD6)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
 [**⬇️ Baixar para Windows**](https://github.com/THOUTE/GestorFinanceiro/releases/latest) ·
 [Manual de uso](docs/MANUAL.md) ·
@@ -116,7 +117,8 @@ GestorFinanceiro/
 │   └── screenshots/       # imagens deste README
 ├── build.bat              # gera o .exe com PyInstaller
 ├── requirements.txt       # dependências Python
-└── CHANGELOG.md           # histórico de versões
+├── CHANGELOG.md           # histórico de versões
+└── LICENSE                # licença MIT
 ```
 
 ### Contribuindo
@@ -133,3 +135,7 @@ Se o Gestor Financeiro foi útil para você, considere apoiar o desenvolvimento 
 - **Favorecido:** Davi Henrique
 
 📲 Suporte pelo WhatsApp: (71) 98538-6563
+
+## 📄 Licença
+
+Distribuído sob a [licença MIT](LICENSE): você pode usar, copiar, modificar e redistribuir o código livremente, inclusive para fins comerciais, desde que mantenha o aviso de direitos autorais.
