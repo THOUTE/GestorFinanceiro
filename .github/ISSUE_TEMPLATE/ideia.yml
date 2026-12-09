@@ -1,0 +1,11 @@
+name: 💡 Sugerir uma ideia
+description: Uma funcionalidade nova ou uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia?
+      description: O que você gostaria que o app fizesse e por que isso ajudaria.
+    validations:
+      required: true

@@ -1,0 +1,32 @@
+name: 🐞 Relatar um problema
+description: Algo não funciona como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: oque
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema e o que você esperava que acontecesse.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      placeholder: |
+        1. Abri a tela de Recorrências
+        2. Cliquei em...
+        3. Apareceu...
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do app
+      description: "Aparece no menu lateral, acima do seu nome (ex.: v2.0.0)."
+  - type: input
+    id: windows
+    attributes:
+      label: Versão do Windows
+      placeholder: Windows 11
+  - type: markdown
+    attributes:
+      value: "⚠️ **Não anexe o seu `financeiro.db`.** Ele contém os seus dados financeiros."

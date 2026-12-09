@@ -239,6 +239,8 @@ kbd {
 .auth-sub { margin: 0 0 24px; color: var(--text-2); }
 .auth-switch { margin: 20px 0 0; text-align: center; color: var(--text-2); font-size: 13.5px; }
 .auth-foot { position: relative; margin: 0; color: var(--text-3); font-size: 12.5px; }
+.auth-foot .app-version:not(:empty)::before { content: " · "; }
+.sidebar-version { margin: 0; padding: 0 10px; font-size: 11.5px; color: var(--text-3); }
 
 /* =====================================================================
    Estrutura do app
@@ -729,4 +731,5 @@ tr:hover .row-actions, tr.is-selected .row-actions { opacity: 1; }
   .user { flex-direction: column; padding: 12px 0 0; }
   .user-name { display: none; }
   .brand { justify-content: center; padding: 0; }
+  .sidebar-version { text-align: center; padding: 0; }
 }

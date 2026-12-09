@@ -1080,6 +1080,7 @@ function bindUI() {
   hydrateIcons();
   bindUI();
   try { state.settings = await api.get_settings(); } catch { /* usa padrão */ }
+  api.get_app_info().then((info) => $$(".app-version").forEach((el) => { el.textContent = `v${info.version}`; })).catch(() => {});
   applyTheme();
   showAuth();
 })();
