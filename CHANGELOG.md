@@ -2,6 +2,13 @@
 
 Histórico de versões do Gestor Financeiro.
 
+## [2.1.0] - 2026-12-09
+
+### Novo
+- A barra de título da janela acompanha o tema: mesma cor do fundo do app no tema claro e no escuro (Windows 11).
+- Novo ícone do app, igual ao logo usado na interface.
+- O ícone da janela muda de cor junto com a cor de destaque escolhida.
+
 ## [2.0.0] - 2026-12-09
 
 Interface totalmente redesenhada, com visual moderno e minimalista.
@@ -34,5 +41,6 @@ Primeira versão pública, em Python + Tkinter.
 - Filtros e ordenação por coluna.
 - Personalização de cores da interface.
 
+[2.1.0]: https://github.com/THOUTE/GestorFinanceiro/releases/tag/v2.1.0
 [2.0.0]: https://github.com/THOUTE/GestorFinanceiro/releases/tag/v2.0.0
 [1.0.0]: https://github.com/THOUTE/GestorFinanceiro/tree/e959048

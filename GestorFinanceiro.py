@@ -20,7 +20,7 @@ from datetime import datetime
 from dateutil.relativedelta import relativedelta
 
 APP_NAME = "Gestor Financeiro"
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.1.0"
 DATE_FMT = "%Y-%m-%d %H:%M:%S"
 
 
@@ -52,6 +52,110 @@ DEFAULT_SETTINGS = {"theme": "light", "accent": "iris"}
 
 def parse_dt(value):
     return datetime.strptime(value, DATE_FMT)
+
+
+# ---------------------------------------------------------------------------
+# Barra de título e ícone da janela (Windows)
+# ---------------------------------------------------------------------------
+# Cores da barra de título por tema: iguais ao fundo do app, para a barra
+# "sumir" no design. Mantém a barra nativa (encaixe, redimensionar etc.).
+TITLEBAR = {
+    "light": {"caption": "#F5F6F8", "text": "#5A6270", "border": "#E1E4E8", "dark": False},
+    "dark":  {"caption": "#0B0D10", "text": "#A2AAB6", "border": "#22272E", "dark": True},
+}
+
+
+class WindowChrome:
+    """Pinta a barra de título nativa e troca o ícone da janela (Windows 10/11)."""
+
+    DWMWA_USE_IMMERSIVE_DARK_MODE = 20
+    DWMWA_BORDER_COLOR = 34
+    DWMWA_CAPTION_COLOR = 35
+    DWMWA_TEXT_COLOR = 36
+
+    def __init__(self, title):
+        self.title = title
+        self.hwnd = None
+        self._icons = []  # mantém os ícones carregados vivos
+
+    def _find_hwnd(self):
+        import ctypes
+        from ctypes import wintypes
+        user32 = ctypes.windll.user32
+        pid, found = os.getpid(), []
+
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+        def callback(hwnd, _):
+            owner = wintypes.DWORD()
+            user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+            if owner.value == pid and user32.IsWindowVisible(hwnd):
+                buf = ctypes.create_unicode_buffer(256)
+                user32.GetWindowTextW(hwnd, buf, 256)
+                if buf.value == self.title:
+                    found.append(hwnd)
+                    return False
+            return True
+
+        user32.EnumWindows(callback, 0)
+        return found[0] if found else None
+
+    @staticmethod
+    def _colorref(hex_color):
+        r, g, b = (int(hex_color[i:i + 2], 16) for i in (1, 3, 5))
+        return r | (g << 8) | (b << 16)
+
+    def apply(self, theme="light", accent="iris"):
+        if sys.platform != "win32":
+            return
+        try:
+            import ctypes
+            from ctypes import wintypes
+            self.hwnd = self.hwnd or self._find_hwnd()
+            if not self.hwnd:
+                return
+            dwm = ctypes.windll.dwmapi
+            colors = TITLEBAR.get(theme, TITLEBAR["light"])
+
+            def set_attr(attr, value):
+                val = wintypes.DWORD(value)
+                dwm.DwmSetWindowAttribute(wintypes.HWND(self.hwnd), attr, ctypes.byref(val), ctypes.sizeof(val))
+
+            set_attr(self.DWMWA_USE_IMMERSIVE_DARK_MODE, 1 if colors["dark"] else 0)
+            # As três abaixo só existem no Windows 11; no 10 são ignoradas.
+            set_attr(self.DWMWA_CAPTION_COLOR, self._colorref(colors["caption"]))
+            set_attr(self.DWMWA_TEXT_COLOR, self._colorref(colors["text"]))
+            set_attr(self.DWMWA_BORDER_COLOR, self._colorref(colors["border"]))
+            self._set_icon(accent)
+        except Exception:  # noqa: BLE001 - visual apenas, nunca derruba o app
+            pass
+
+    def _set_icon(self, accent):
+        import ctypes
+        path = resource_path("assets", "icons", f"{accent}.ico")
+        if not os.path.exists(path):
+            return
+        user32 = ctypes.windll.user32
+        user32.LoadImageW.restype = ctypes.c_void_p
+        user32.LoadImageW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_uint, ctypes.c_int, ctypes.c_int, ctypes.c_uint]
+        user32.SendMessageW.restype = ctypes.c_void_p
+        user32.SendMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_void_p, ctypes.c_void_p]
+        try:
+            dpi = user32.GetDpiForWindow(ctypes.c_void_p(self.hwnd)) or 96
+        except AttributeError:
+            dpi = 96
+        IMAGE_ICON, LR_LOADFROMFILE, WM_SETICON = 1, 0x10, 0x80
+        icons = []
+        for which, base in ((0, 16), (1, 32)):  # ICON_SMALL (barra de título), ICON_BIG (Alt+Tab/barra de tarefas)
+            size = round(base * dpi / 96)
+            hicon = user32.LoadImageW(None, path, IMAGE_ICON, size, size, LR_LOADFROMFILE)
+            if hicon:
+                user32.SendMessageW(ctypes.c_void_p(self.hwnd), WM_SETICON, ctypes.c_void_p(which), ctypes.c_void_p(hicon))
+                icons.append(hicon)
+        if icons:
+            user32.DestroyIcon.argtypes = [ctypes.c_void_p]
+            for old in self._icons:
+                user32.DestroyIcon(ctypes.c_void_p(old))
+            self._icons = icons
 
 
 # ---------------------------------------------------------------------------
@@ -120,6 +224,7 @@ class Api:
         criar_tabelas(self._conn)
         self._uid = None
         self._username = None
+        self._chrome = None  # WindowChrome, definido em main()
 
     # ---- utilidades -------------------------------------------------------
     def _call(self, fn, *args):
@@ -207,6 +312,8 @@ class Api:
         current.update({k: v for k, v in (settings or {}).items() if k in DEFAULT_SETTINGS})
         with open(SETTINGS_FILE, "w", encoding="utf-8") as f:
             json.dump(current, f, indent=4)
+        if self._chrome:
+            self._chrome.apply(current["theme"], current["accent"])
         return {"ok": True, "data": current}
 
     # ---- recorrências: geração --------------------------------------------
@@ -521,14 +628,18 @@ def main():
         return
     import webview
 
-    theme = api.get_settings()["data"]["theme"]
-    webview.create_window(
+    settings = api.get_settings()["data"]
+    theme = settings["theme"]
+    chrome = WindowChrome(APP_NAME)
+    api._chrome = chrome
+    window = webview.create_window(
         APP_NAME,
         url=resource_path("ui", "index.html"),
         js_api=api,
         width=1320, height=840, min_size=(1040, 660),
-        background_color="#0B0D10" if theme == "dark" else "#F5F6F8",
+        background_color=TITLEBAR.get(theme, TITLEBAR["light"])["caption"],
     )
+    window.events.shown += lambda: chrome.apply(settings["theme"], settings["accent"])
     webview.start(debug="--debug" in sys.argv)
 
 

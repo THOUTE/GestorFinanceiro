@@ -15,6 +15,7 @@ python -m PyInstaller --noconfirm --clean --onefile --windowed ^
   --name GestorFinanceiro ^
   --icon assets\icone.ico ^
   --add-data "ui;ui" ^
+  --add-data "assets\icons;assets\icons" ^
   GestorFinanceiro.py || goto :erro
 
 echo.

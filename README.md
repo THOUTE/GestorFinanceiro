@@ -4,7 +4,7 @@
 
 **Controle suas receitas, despesas e contas fixas num app simples, bonito e 100% offline.**
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-2.0.0-5B5BD6)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.1.0-5B5BD6)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
@@ -26,7 +26,7 @@
 - **Parcelas e meses específicos:** recorrências com número de parcelas (ex.: 10/12) ou só em certos meses (ex.: IPVA de janeiro a março).
 - **Marcar como pago com um clique**, editar, duplicar ou excluir pelo botão direito.
 - **Filtros como numa planilha:** filtre e ordene qualquer coluna, busque pela descrição, filtre por tipo e categoria.
-- **Tema claro e escuro**, com 6 cores de destaque.
+- **Tema claro e escuro**, com 6 cores de destaque. A barra de título e o ícone da janela acompanham o tema.
 - **Atalhos de teclado** para quem gosta de agilidade.
 - **Seus dados ficam no seu computador.** Nada é enviado para a internet, e cada usuário tem login com senha.
 
@@ -111,7 +111,9 @@ GestorFinanceiro/
 │   ├── index.html         # estrutura das telas
 │   ├── styles.css         # design: cores, temas e componentes
 │   └── app.js             # comportamento da interface
-├── assets/icone.ico       # ícone do executável
+├── assets/
+│   ├── icone.ico          # ícone do executável
+│   └── icons/             # ícone da janela em cada cor de destaque
 ├── docs/
 │   ├── MANUAL.md          # manual de uso
 │   └── screenshots/       # imagens deste README
