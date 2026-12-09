@@ -1,27 +1,61 @@
+💰 Gestor Financeiro
+
+App desktop para controlar receitas, despesas e contas recorrentes — com visual moderno,
+tema claro/escuro e cor de destaque personalizável.
+
+A lógica e o banco de dados (financeiro.db) são em Python/SQLite; a interface é HTML/CSS/JS
+exibida numa janela nativa do Windows (pywebview + Edge WebView2, já incluso no Windows 10/11).
+Bancos criados pela versão antiga continuam funcionando normalmente.
+
+---
+📁 Estrutura
+
+GestorFinanceiro.py   -> backend (banco, recorrências, API para a interface)
+ui/index.html         -> estrutura das telas
+ui/styles.css         -> design (cores, temas, componentes)
+ui/app.js             -> comportamento da interface
+icone.ico             -> ícone do executável
+
+---
+▶️ Rodar a partir do código
+
+pip install pywebview python-dateutil
+python GestorFinanceiro.py
+
+Modo desenvolvimento no navegador (útil para mexer no visual):
+python GestorFinanceiro.py --web     -> abra http://localhost:8765
+
+---
 💻 Como Gerar o Executável (.exe)
 
-Este projeto foi desenvolvido em Python e pode ser facilmente convertido em um executável para rodar em máquinas Windows, sem a necessidade de ter o Python instalado.
-Também estou disponibilizando o executável pronto para uso. No entanto, como se trata de um projeto open source, caso você realize qualquer modificação no código, siga os passos abaixo para gerar seu próprio executável:
+1. Abra o CMD na pasta do projeto
+   - Clique na barra de endereço da pasta, digite cmd e pressione Enter
+
+2. Instale os pacotes necessários
+   pip install pyinstaller pywebview python-dateutil
+
+3. Gere o executável (a pasta ui precisa ir junto)
+   pyinstaller --onefile --windowed --icon=icone.ico --add-data "ui;ui" GestorFinanceiro.py
+
+4. O executável estará na pasta dist.
+   O arquivo financeiro.db (seus dados) fica na mesma pasta do .exe.
+   Para manter seus dados de antes, coloque o financeiro.db antigo ao lado do novo .exe.
+
 ---
-🧰 Passo a Passo
+⌨️ Atalhos
 
-1.Acesse o CMD na pasta do projeto
-- Vá até a pasta onde está o arquivo .py
-- Clique na barra de endereço, digite cmd e pressione Enter
+N            -> nova transação / recorrência
+/  ou Ctrl+F -> buscar
+← →          -> mês anterior / próximo
+Esc          -> fechar janelas e menus
+Duplo clique -> editar
+Botão direito numa linha -> marcar como pago, editar, duplicar, excluir
+Botão direito no título da coluna (ou ícone de funil) -> filtrar
 
-2.Instale os pacotes necessários
-pip install pyinstaller pillow
-
-3.Gere o executável
-pyinstaller --onefile --windowed --icon=icone.ico GestorFinanceiro.py
-
-4.Encontre o arquivo .exe
-- Uma pasta chamada dist será criada automaticamente.
-- Dentro dela estará o seu executável pronto para uso.
 ---
 💡 Gostou do projeto?
 
-Se este projeto foi útil para você e quiser apoiar o desenvolvimento de futuras melhorias, considere fazer uma doação via Pix. 
+Se este projeto foi útil para você e quiser apoiar o desenvolvimento de futuras melhorias, considere fazer uma doação via Pix.
 Qualquer valor é bem-vindo e já faz a diferença!
 
 🔑Chave Pix: 71985386563
