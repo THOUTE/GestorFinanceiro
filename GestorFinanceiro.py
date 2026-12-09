@@ -20,6 +20,7 @@ from datetime import datetime
 from dateutil.relativedelta import relativedelta
 
 APP_NAME = "Gestor Financeiro"
+APP_VERSION = "2.0.0"
 DATE_FMT = "%Y-%m-%d %H:%M:%S"
 
 
@@ -185,6 +186,10 @@ class Api:
         with self._lock:
             self._uid = self._username = None
         return {"ok": True, "data": True}
+
+    # ---- informações do app ----------------------------------------------
+    def get_app_info(self):
+        return {"ok": True, "data": {"name": APP_NAME, "version": APP_VERSION}}
 
     # ---- preferências -----------------------------------------------------
     def get_settings(self):
